@@ -136,8 +136,6 @@ class Client
         // make request
         $response = (new GuzzleCLient())->request($method, $this->getUrl($endpoint), $options);
         
-        dump("{$response->getStatusCode()}: {$response->getReasonPhrase()}");
-        
         // decode json
         $json = json_decode($response->getBody()->getContents(), true);
         
