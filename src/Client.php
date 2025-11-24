@@ -126,13 +126,7 @@ class Client
             RequestOptions::JSON => $data,
             RequestOptions::QUERY => $query,
         ];
-        
-        dump([
-            'method' => $method,
-            'url' => $this->getUrl($endpoint),
-            'options' => $options
-        ]);
-        
+                
         // make request
         $response = (new GuzzleCLient())->request($method, $this->getUrl($endpoint), $options);
         
